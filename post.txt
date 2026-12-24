@@ -1,0 +1,3 @@
+Time for Movie — тестовая публикация из ChatGPT.
+
+Проверяем автоматическую связь редакции, GitHub Actions и Telegram.
