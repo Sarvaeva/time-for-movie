@@ -3,7 +3,12 @@
     "time-for-movie-2026-12-25-test": {
       "441b08f5712a818ebbd4d54bef75876d": {
         "album": {
-          "status": "reserved"
+          "status": "sent",
+          "message_ids": [
+            11,
+            12,
+            13
+          ]
         }
       }
     }
