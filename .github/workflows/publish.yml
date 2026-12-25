@@ -6,6 +6,10 @@ on:
     branches: [main]
     paths: ['post.txt']
 
+concurrency:
+  group: time-for-movie-telegram-publish
+  cancel-in-progress: false
+
 jobs:
   publish:
     runs-on: ubuntu-latest

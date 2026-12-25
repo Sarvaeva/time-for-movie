@@ -1,0 +1,62 @@
+name: Publish approved batch to Telegram
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'batch/queue.json'
+      - 'batch/release.json'
+      - 'scripts/publish_batch.py'
+      - '.github/workflows/batch.yml'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'check (no send) or publish (requires verified release)'
+        type: choice
+        options: [check, publish]
+        default: check
+
+concurrency:
+  group: time-for-movie-telegram-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests pillow
+      - name: Resolve mode
+        id: mode
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          MANUAL_MODE: ${{ inputs.mode }}
+          BEFORE: ${{ github.event.before }}
+          EVENT_SHA: ${{ github.sha }}
+        run: |
+          mode=check
+          if [ "$EVENT_NAME" = workflow_dispatch ]; then
+            mode="$MANUAL_MODE"
+          elif git diff --name-only "$BEFORE" "$EVENT_SHA" | grep -Fxq batch/release.json; then
+            mode=publish
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+      - name: Preflight only
+        if: steps.mode.outputs.mode == 'check'
+        run: python scripts/publish_batch.py --mode check
+      - name: Publish verified batch
+        if: steps.mode.outputs.mode == 'publish'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: python scripts/publish_batch.py --mode publish
