@@ -153,6 +153,9 @@
             48,
             49
           ]
+        },
+        "text": {
+          "status": "reserved"
         }
       }
     }
