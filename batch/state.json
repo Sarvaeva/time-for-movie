@@ -75,7 +75,10 @@
           ]
         },
         "text": {
-          "status": "reserved"
+          "status": "sent",
+          "message_id": 30,
+          "url": "https://t.me/kino_channel_nikita/30",
+          "date": 1798207669
         }
       }
     }
