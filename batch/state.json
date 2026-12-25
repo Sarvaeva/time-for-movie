@@ -83,7 +83,8 @@
       },
       "441b08f5712a816f8886d97ef2f59001": {
         "album": {
-          "status": "reserved"
+          "status": "rejected_rate_limit",
+          "reconciliation": "Telegram explicit HTTP 429 rejection; no successful response. Actions run 51797026379. Resume allowed after cooldown."
         }
       }
     }

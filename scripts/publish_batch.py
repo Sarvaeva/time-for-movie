@@ -123,15 +123,27 @@ def api(method, *, data, files=None):
     import requests
     token = os.environ["TELEGRAM_BOT_TOKEN"]
     # Never print the URL, token, raw payload, or exception containing the URL.
-    try:
-        response = requests.post(f"https://api.telegram.org/bot{token}/{method}",
-                                 data=data, files=files, timeout=(10, 90))
-        result = response.json()
-    except (requests.RequestException, ValueError):
-        raise RuntimeError(f"{method}: ambiguous connection/response; manual reconciliation required") from None
-    if not response.ok or not result.get("ok"):
+    for attempt in range(4):
+        try:
+            response = requests.post(f"https://api.telegram.org/bot{token}/{method}",
+                                     data=data, files=files, timeout=(10, 90))
+            result = response.json()
+        except (requests.RequestException, ValueError):
+            raise RuntimeError(f"{method}: ambiguous connection/response; manual reconciliation required") from None
+        if response.ok and result.get("ok"):
+            return result["result"]
+        # A structured Telegram flood-limit rejection is not a delivery.
+        # Never retry transport failures, HTTP 5xx, or ambiguous responses.
+        if (response.status_code == 429 and result.get("ok") is False
+                and result.get("error_code") == 429 and attempt < 3):
+            delay = result.get("parameters", {}).get("retry_after", 60)
+            if not isinstance(delay, int) or not 1 <= delay <= 180:
+                raise RuntimeError(f"{method}: invalid retry_after; manual reconciliation required")
+            print(f"RATE_LIMIT {method}; waiting {delay + 2}s", flush=True)
+            time.sleep(delay + 2)
+            continue
         raise RuntimeError(f"{method}: Telegram rejected the request (HTTP {response.status_code}); reconcile before retry")
-    return result["result"]
+
 
 def caption(post):
     lines = [f"<b>{html.escape(post['title'])}</b> — кадры к разбору.", "Источники изображений:"]
@@ -198,7 +210,7 @@ def publish(queue, data, manifest):
                          "reply_parameters":json.dumps({"message_id":item["album"]["message_ids"][0]})})
             item["text"] = {"status":"sent","message_id":result["message_id"],"url":link(result),"date":result.get("date")}
             persist(state)
-            time.sleep(2)
+            time.sleep(16)
         print(f"POST_CONFIRMED {pid} album={item['album']['message_ids']} text={item['text']['message_id']}", flush=True)
     print("BATCH_COMPLETE 10/10", flush=True)
 
