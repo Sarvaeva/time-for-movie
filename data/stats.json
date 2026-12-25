@@ -1,0 +1,38 @@
+{
+  "project": "Time for Movie",
+  "updated_at": "2026-12-25T12:13:15+00:00",
+  "materials": {
+    "prepared_versions": 2,
+    "published_versions": 2,
+    "published_posts": 2,
+    "ai_drafts_created": null,
+    "sent_for_revision": null,
+    "rejected": null
+  },
+  "automation": {
+    "publication_attempts": 6,
+    "failed_attempts": 2,
+    "test_posts": 1,
+    "successful_runs_without_message_id": 1
+  },
+  "published_links": [],
+  "published_evidence": [
+    {
+      "message_id": 8,
+      "workflow_url": "https://github.com/Sarvaeva/time-for-movie/actions/runs/51647148923",
+      "telegram_url": null
+    },
+    {
+      "message_id": 9,
+      "workflow_url": "https://github.com/Sarvaeva/time-for-movie/actions/runs/51648521265",
+      "telegram_url": null
+    }
+  ],
+  "notes": [
+    "Prepared means distinct nonempty committed post.txt versions, not distinct films or AI generations.",
+    "Test posts are excluded from editorial materials and identified by the historical test blob or a [test] commit prefix.",
+    "Publication requires an explicit Telegram message ID in the workflow log.",
+    "A successful run without a message ID is not counted as a verified editorial publication.",
+    "Null denotes an editorial or AI metric not instrumented by the repository."
+  ]
+}

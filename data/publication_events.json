@@ -1,0 +1,68 @@
+{
+  "51648521265:1": {
+    "run_id": 51648521265,
+    "attempt": 1,
+    "commit": "0543acf187e5fc6ac7a3576ba8f619f536a1068b",
+    "workflow_url": "https://github.com/Sarvaeva/time-for-movie/actions/runs/51648521265",
+    "conclusion": "success",
+    "material_blob": "1d16ac0d5af4cfb9c51f9dab9cb404d287dd2619",
+    "kind": "editorial",
+    "message_id": 9,
+    "telegram_url": null
+  },
+  "51647148923:1": {
+    "run_id": 51647148923,
+    "attempt": 1,
+    "commit": "ce9d555af5553ab1a64ab581e57654b15bab7436",
+    "workflow_url": "https://github.com/Sarvaeva/time-for-movie/actions/runs/51647148923",
+    "conclusion": "success",
+    "material_blob": "5a45ea65134701eacf3b770a6f5ea48a3bb65f82",
+    "kind": "editorial",
+    "message_id": 8,
+    "telegram_url": null
+  },
+  "51646774371:1": {
+    "run_id": 51646774371,
+    "attempt": 1,
+    "commit": "19f0a9fa0f05e6a64aa460404eb1ce7d58149750",
+    "workflow_url": "https://github.com/Sarvaeva/time-for-movie/actions/runs/51646774371",
+    "conclusion": "success",
+    "material_blob": "00758780cbcfc89e2537a92376ea48caf28ffee5",
+    "kind": "test",
+    "message_id": 7,
+    "telegram_url": null
+  },
+  "51645713440:1": {
+    "run_id": 51645713440,
+    "attempt": 1,
+    "commit": "e418033ff5cadc4db070b0101c67e1dd74a721a3",
+    "workflow_url": "https://github.com/Sarvaeva/time-for-movie/actions/runs/51645713440",
+    "conclusion": "success",
+    "material_blob": null,
+    "kind": "empty",
+    "message_id": null,
+    "telegram_url": null
+  },
+  "51644822138:1": {
+    "run_id": 51644822138,
+    "attempt": 1,
+    "commit": "4d84d281345d556f61aaa92d8da7bd1a4bc1be9a",
+    "workflow_url": "https://github.com/Sarvaeva/time-for-movie/actions/runs/51644822138",
+    "conclusion": "failure",
+    "material_blob": null,
+    "kind": "empty",
+    "message_id": null,
+    "telegram_url": null
+  },
+  "51642925142:1": {
+    "run_id": 51642925142,
+    "attempt": 1,
+    "commit": "7b5efd9a3ddb66866277f5723201f1914a054066",
+    "workflow_url": "https://github.com/Sarvaeva/time-for-movie/actions/runs/51642925142",
+    "conclusion": "failure",
+    "material_blob": null,
+    "kind": "empty",
+    "message_id": null,
+    "telegram_url": null
+  }
+}

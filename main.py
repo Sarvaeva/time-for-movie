@@ -33,3 +33,8 @@ except (requests.RequestException, ValueError):
 if not response.ok or not result.get("ok"):
     raise SystemExit(f"Telegram error: {result.get('description', 'Unknown error')}")
 print("Published. Message ID:", result["result"]["message_id"])
+
+# Public message links are optional: private/numeric channels may have no username.
+chat_username = result['result'].get('chat', {}).get('username')
+if chat_username and re.fullmatch(r'[A-Za-z0-9_]+', chat_username):
+    print(f"Published link: https://t.me/{chat_username}/{result['result']['message_id']}")
