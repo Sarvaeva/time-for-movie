@@ -32,7 +32,7 @@ class BatchTests(unittest.TestCase):
             send.assert_not_called()
 
     def test_link(self):
-        self.assertEqual(pub.link({"message_id":7,"chat":{"id":-1001234567890}}),"https://t.me/c/1234567890/7")
+        self.assertIsNone(pub.link({"message_id":7,"chat":{"id":-1001234567890}}))
 
 if __name__ == "__main__":
     unittest.main()

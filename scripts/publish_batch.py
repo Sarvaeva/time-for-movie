@@ -160,10 +160,7 @@ def link(message):
     mid = message["message_id"]
     if username and re.fullmatch(r"[A-Za-z0-9_]+", username):
         return f"https://t.me/{username}/{mid}"
-    # Telegram private channel links use the numeric ID without the -100 prefix.
-    cid = str(chat.get("id", ""))
-    if cid.startswith("-100") and cid[4:].isdigit():
-        return f"https://t.me/c/{cid[4:]}/{mid}"
+    # Never expose a private/numeric channel ID in a public repository.
     return None
 
 def publish(queue, data, manifest):
@@ -199,7 +196,7 @@ def publish(queue, data, manifest):
             persist(state)
             result = api("sendMessage", data={"chat_id":channel,"text":post["body"],"parse_mode":"HTML",
                          "reply_parameters":json.dumps({"message_id":item["album"]["message_ids"][0]})})
-            item["text"] = {"status":"sent","message_id":result["message_id"],"url":link(result)}
+            item["text"] = {"status":"sent","message_id":result["message_id"],"url":link(result),"date":result.get("date")}
             persist(state)
             time.sleep(2)
         print(f"POST_CONFIRMED {pid} album={item['album']['message_ids']} text={item['text']['message_id']}", flush=True)
