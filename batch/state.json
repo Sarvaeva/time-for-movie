@@ -121,6 +121,9 @@
             40,
             41
           ]
+        },
+        "text": {
+          "status": "reserved"
         }
       }
     }
