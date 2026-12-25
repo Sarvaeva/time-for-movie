@@ -54,5 +54,6 @@
   },
   "verified_workflow_run": 51796929598,
   "editor_approval": "2026-12-25 immediate test batch explicit authorization; verified image bytes before send",
-  "resume_after_run": 51797026379
+  "resume_after_run": 51797026379,
+  "resume_after_transient_image_error": 51797354828
 }

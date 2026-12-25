@@ -16,6 +16,7 @@ import time
 from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,11 +72,23 @@ def to_jpeg(data):
         return out.getvalue(), img.size
 
 def fetch_image(image):
-    req = Request(image["url"], headers={"User-Agent":"TimeForMovie editorial image verification/1.0", "Accept":"image/*","Referer":image["source"]})
-    with urlopen(req, timeout=25) as response:
-        if not public_https(response.geturl()):
-            raise ValueError("Non-HTTPS redirect")
-        raw = response.read(MAX_IMAGE + 1)
+    for attempt in range(3):
+        req = Request(image["url"], headers={"User-Agent":"TimeForMovie editorial image verification/1.0", "Accept":"image/*" if attempt == 0 else "*/*","Referer":image["source"]})
+        try:
+            with urlopen(req, timeout=25) as response:
+                if not public_https(response.geturl()):
+                    raise ValueError("Non-HTTPS redirect")
+                raw = response.read(MAX_IMAGE + 1)
+            break
+        except HTTPError as exc:
+            if attempt == 2 or exc.code not in (408, 415, 429, 500, 502, 503, 504):
+                raise
+            time.sleep(3 * (attempt + 1))
+        except (URLError, TimeoutError):
+            if attempt == 2:
+                raise
+            time.sleep(3 * (attempt + 1))
+
     if len(raw) > MAX_IMAGE:
         raise ValueError("Image is too large")
     jpeg, size = to_jpeg(raw)
