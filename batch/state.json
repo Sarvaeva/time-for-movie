@@ -115,7 +115,12 @@
       },
       "441b08f5712a8173a69bd285133f198b": {
         "album": {
-          "status": "reserved"
+          "status": "sent",
+          "message_ids": [
+            39,
+            40,
+            41
+          ]
         }
       }
     }
