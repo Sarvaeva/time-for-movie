@@ -37,7 +37,7 @@
       "94abd61148902fc0eaaff36919ca406ae1f16d7cf53c74ae0e1871490cec4dd5"
     ],
     "441b08f5712a8173a69bd285133f198b": [
-      "02ff72453a04be66668aeae8cae91358fac7e854b3a5d6f9bb25b2b98ab120a9",
+      "24229b8daab463003e95ab029ac7f06b22b16b435b161968b19f728263073943",
       "54f01cbc503a64ad3c794b7438b43de469fa707442e9218b635c4fd2cb52da4b",
       "fcdd3ec16f00254c930422f3cfbd162007771d980401bf2caf94b1a4d1c44948"
     ],
@@ -52,6 +52,6 @@
       "fbf834126e68eac9dfaa385da07265936c9f7f1a0f4171303636520b02e7d8b7"
     ]
   },
-  "verified_workflow_run": 51796825775,
-  "editor_approval": "2026-12-25 immediate test batch explicit authorization"
+  "verified_workflow_run": 51796929598,
+  "editor_approval": "2026-12-25 immediate test batch explicit authorization; verified image bytes before send"
 }
