@@ -89,6 +89,9 @@
             32,
             33
           ]
+        },
+        "text": {
+          "status": "reserved"
         }
       }
     }
